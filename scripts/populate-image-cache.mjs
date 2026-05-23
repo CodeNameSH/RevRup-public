@@ -86,7 +86,7 @@ function sleep(ms) {
 async function main() {
   // Fetch all articles
   console.log('Fetching articles from API...');
-  const res = await fetch('https://pastorscorner.a2hosted.com/app/api/articles.php');
+  const res = await fetch(`${process.env.BACKEND_URL}/app/api/articles.php`);
   const json = await res.json();
   const articles = Array.isArray(json.data) ? json.data : [];
   console.log(`Found ${articles.length} articles`);

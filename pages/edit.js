@@ -133,14 +133,14 @@ export async function getServerSideProps(context) {
   }
 
   const res = await fetch(
-    'https://pastorscorner.a2hosted.com/app/api/edit.php'
+    `${process.env.BACKEND_URL}/app/api/edit.php`
   );
 
   const json = await res.json();
   posts = Array.isArray(json.data) ? json.data : [];
 
   posts.map(post => post.PhotoUrl = post.PhotoUrl.startsWith("http") ? 
-    post.PhotoUrl : "https://pastorscorner.a2hosted.com/app/images/" + post.PhotoUrl);
+    post.PhotoUrl : `${process.env.BACKEND_URL}/app/images/` + post.PhotoUrl);
 
   // By returning { props: { posts } }, the Blog component
   // will receive `posts` as a prop at build time

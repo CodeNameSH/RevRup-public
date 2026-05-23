@@ -68,7 +68,7 @@ export async function getStaticProps({ params }) {
 
   try {
     const res = await fetch(
-      `https://pastorscorner.a2hosted.com/app/api/sermon.php?url=${encodeURIComponent(url)}`
+      `${process.env.BACKEND_URL}/app/api/sermon.php?url=${encodeURIComponent(url)}`
     );
     const json = await res.json();
     const post = json.ok && json.data ? json.data : null;
@@ -81,7 +81,7 @@ export async function getStaticProps({ params }) {
 
 export async function getStaticPaths() {
   try {
-    const res = await fetch('https://pastorscorner.a2hosted.com/app/api/sermons.php');
+    const res = await fetch(`${process.env.BACKEND_URL}/app/api/sermons.php`);
     const json = await res.json();
     const posts = Array.isArray(json.data) ? json.data : [];
 

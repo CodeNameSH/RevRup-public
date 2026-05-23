@@ -36,7 +36,7 @@ export default async function handler(req, res) {
 }
 
 async function checkEmail(body){
-  const res = await fetch('https://pastorscorner.a2hosted.com/app/api/checkEmail.php', {
+  const res = await fetch(`${process.env.BACKEND_URL}/app/api/checkEmail.php`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: body.email })
@@ -52,7 +52,7 @@ async function checkEmail(body){
 }
 
 async function checkToken(body) {
-  const res = await fetch('https://pastorscorner.a2hosted.com/app/api/checkToken.php', {
+  const res = await fetch(`${process.env.BACKEND_URL}/app/api/checkToken.php`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: body.email, token: body.token })
@@ -68,7 +68,7 @@ async function checkToken(body) {
 }
 
 async function generateToken(email){
-  const res = await fetch('https://pastorscorner.a2hosted.com/app/api/generateToken.php', {
+  const res = await fetch(`${process.env.BACKEND_URL}/app/api/generateToken.php`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: email })

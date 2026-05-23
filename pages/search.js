@@ -48,7 +48,7 @@ export async function getServerSideProps(context) {
   try {
     // call your PHP search API
     const res = await fetch(
-      `https://pastorscorner.a2hosted.com/app/api/search.php?query=${encodeURIComponent(queryString)}`
+      `${process.env.BACKEND_URL}/app/api/search.php?query=${encodeURIComponent(queryString)}`
     );
 
     if (!res.ok) {

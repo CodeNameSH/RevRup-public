@@ -40,7 +40,7 @@ function Index({ posts }) {
 // direct database queries. See the "Technical details" section.
 export async function getStaticProps() {
   const res = await fetch(
-    'https://pastorscorner.a2hosted.com/app/api/teachings.php'
+    `${process.env.BACKEND_URL}/app/api/teachings.php`
   );
 
   const json = await res.json();
@@ -48,7 +48,7 @@ export async function getStaticProps() {
 
   const posts = safeposts.map(post => {
     const url = post.Url || '';
-    const fullUrl = url.startsWith('http') ? url : 'https://pastorscorner.a2hosted.com' + url;
+    const fullUrl = url.startsWith('http') ? url : `${process.env.BACKEND_URL}${url}`;
     return {
       ...post,
       Url: fullUrl,

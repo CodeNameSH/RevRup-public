@@ -58,7 +58,7 @@ function Index({ posts}) {
 // direct database queries. See the "Technical details" section.
 export async function getStaticProps() {
   const res = await fetch(
-    'https://pastorscorner.a2hosted.com/app/api/faqs.php'
+    `${process.env.BACKEND_URL}/app/api/faqs.php`
   );
 
   const json = await res.json();

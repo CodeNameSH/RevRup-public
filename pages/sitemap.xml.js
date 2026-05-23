@@ -45,8 +45,8 @@ ${sermonUrls}
 export async function getServerSideProps({ res }) {
   try {
     const [articlesRes, sermonsRes] = await Promise.all([
-      fetch('https://pastorscorner.a2hosted.com/app/api/articles.php'),
-      fetch('https://pastorscorner.a2hosted.com/app/api/sermons.php'),
+      fetch(`${process.env.BACKEND_URL}/app/api/articles.php`),
+      fetch(`${process.env.BACKEND_URL}/app/api/sermons.php`),
     ]);
     const [articlesJson, sermonsJson] = await Promise.all([
       articlesRes.json(),

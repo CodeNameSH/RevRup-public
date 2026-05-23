@@ -36,7 +36,7 @@ function Index({ posts }) {
 
 export async function getStaticProps() {
   const res = await fetch(
-    'https://pastorscorner.a2hosted.com/app/api/prayers.php'
+    `${process.env.BACKEND_URL}/app/api/prayers.php`
   );
 
   const json = await res.json();
@@ -46,7 +46,7 @@ export async function getStaticProps() {
     const url = post.Url || '';
     const fullUrl = url.startsWith('http')
       ? url
-      : 'https://pastorscorner.a2hosted.com' + url;
+      : `${process.env.BACKEND_URL}${url}`;
 
     return {
       ...post,

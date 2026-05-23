@@ -78,7 +78,7 @@ function Index({ posts }) {
 
 export async function getStaticProps() {
   const res = await fetch(
-    'https://pastorscorner.a2hosted.com/app/api/articles.php'
+    `${process.env.BACKEND_URL}/app/api/articles.php`
   );
 
   const json = await res.json();

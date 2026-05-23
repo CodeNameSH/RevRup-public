@@ -57,7 +57,7 @@ export async function getStaticProps({ params }) {
 
   try {
     const res = await fetch(
-      `https://pastorscorner.a2hosted.com/app/api/article.php?url=${encodeURIComponent(params.id)}`
+      `${process.env.BACKEND_URL}/app/api/article.php?url=${encodeURIComponent(params.id)}`
     );
     const json = await res.json();
     const post = json.ok && json.data ? { ...json.data } : null;
