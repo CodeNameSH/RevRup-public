@@ -1,0 +1,100 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1em;
+    width: 100%;
+    row-gap: 40px;
+    align-items: start;
+}
+
+@media (max-width: 500px) {
+
+    .firstItem{
+        display: grid;
+        grid-template-areas: "image"
+                             "title"
+                             "author"
+                             "synopsis";
+    }
+
+    .grid > a {
+        grid-column: 1 / -1;
+    }
+
+    .title1{
+        font-weight: bold;
+        font-size: 20pt;
+        grid-area: title;
+    }
+}
+
+.link{
+    cursor: pointer;
+}
+
+.more{
+    background-color: black;
+    text-align: center;
+    grid-column: 2/3;
+    color: white;
+    cursor:pointer;
+    font-size: 14pt;
+}
+
+.contentType{
+    color:rgb(114, 74, 21);
+}
+
+.grids {
+    grid-template-columns: [first]  [line2]  [line3] ;
+    grid-template-rows: [row1-start] [row2-start] ;
+}
+
+.synopsis{
+    color: #3a2d2d;
+    font-size: 80%;
+}
+
+.synopsis1{
+    color: #3a2d2d;
+    grid-area: synopsis;
+}
+
+.author{
+    font-size: 90%;
+}
+
+.author1{
+    font-size: medium;
+    grid-area: author;
+}
+
+.title{
+    font-weight: bold;
+}
+
+@media (min-width: 500px) {
+    .firstItem{
+        display: grid;
+        column-gap: 25px;
+        grid-template-areas:    "image image image title"
+                                "image image image author"
+                                "image image image synopsis";
+    }
+
+    .title1{
+        font-weight: bold;
+        font-size: 40pt;
+        grid-area: title;
+    }
+}
+
+.image1{
+    grid-area: image;
+    overflow: hidden;
+}
+
+.inner{
+    grid-column: 1/4;
+    overflow: hidden;
+}

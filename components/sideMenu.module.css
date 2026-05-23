@@ -1,0 +1,10 @@
+.sideMenu {
+    top:48px;
+    right:0;
+    height: 1000px;
+    width: 1300px;
+    background:black;
+    opacity: 90%;
+    z-index:1;
+    position:relative;
+}

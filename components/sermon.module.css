@@ -1,0 +1,78 @@
+
+
+@media (min-width:500px) {
+    .mainContent{
+        display: grid;
+        grid-template-areas: "audio audio audio"
+                             ".title."
+                             ".author."
+                             ".text.";
+
+        grid-template-columns: 22% 56% 22%;                     
+    }
+}
+
+.title{
+    grid-area: title;
+    text-align: center;
+    font-size: 17pt;
+}
+
+.author{
+    grid-area: author;
+    text-align: center;
+}
+
+.text{
+    grid-area: text;
+}
+
+.processed{
+    display: none;
+}
+
+.link{
+    cursor: pointer;
+    position:absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    padding-top: 48px;
+}
+
+.bold{
+    font-weight: bold;
+}
+
+.pdfBar{
+    color: #b64f49;
+    font-weight: bold;
+    text-align: right;
+    float: right;
+    padding-left: 3px;
+    padding-bottom: 10px;
+    width: 100%;
+    font-size: 15pt;
+    font-family: serif;
+}
+
+.pdf{
+    border: gray 1px solid;
+    border-top: #b64f49 11px solid;
+    border-radius: 15px;
+    padding: 3px;
+    width: 150px;
+    height: 150px;
+    padding-bottom: 50px;
+    text-align: center;
+    position: relative;
+}
+
+.player{
+    border: 69px black solid;
+    background-color: black;
+    color: white;
+    border-radius: 25px;
+}

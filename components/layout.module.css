@@ -1,0 +1,26 @@
+.container {
+    max-width: 72rem;
+    padding: 0 1rem;
+    margin: 3rem auto 6rem;
+  }
+
+.fixed{
+  position:fixed;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem 0 2rem;
+}
+
+.credit {
+  font-size: 0.75rem;
+  color: #aaa;
+  text-decoration: none;
+}
+
+.credit:hover {
+  color: #888;
+}
+
+ 

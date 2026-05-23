@@ -1,0 +1,24 @@
+{
+  "name": "revrup",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "populate-images": "node scripts/populate-image-cache.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "dotenv": "^10.0.0",
+    "next": "15.5.9",
+    "nodemailer": "^6.7.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "serverless-mysql": "^1.5.4",
+    "sharp": "^0.29.3"
+  },
+  "devDependencies": {
+    "@types/node": "^16.7.13",
+    "@types/react": "18.2.0"
+  }
+}
