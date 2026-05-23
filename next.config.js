@@ -8,7 +8,7 @@ module.exports = {
     images: {
       remotePatterns: [
         { protocol: 'https', hostname: 'picsum.photos' },
-        { protocol: 'https', hostname: 'pastorscorner.a2hosted.com' },
+        { protocol: 'https', hostname: process.env.BACKEND_HOSTNAME },
         { protocol: 'https', hostname: 'images.unsplash.com' },
       ],
     }
